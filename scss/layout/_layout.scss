@@ -18,23 +18,3 @@
   display: grid;
   place-items: center;
 }
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding-inline: var(--space-5);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-accent);
-  color: var(--color-white);
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-
-  &:hover,
-  &:focus-visible {
-    background-color: var(--color-accent-hover);
-    color: var(--color-white);
-  }
-}

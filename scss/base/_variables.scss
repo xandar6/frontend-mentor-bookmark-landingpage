@@ -10,7 +10,7 @@
   --color-blue-950: hsl(229, 31%, 21%);
 
   /* Semantic colors */
-  --color-surface: hsl(0, 0%, 100%);
+  --color-surface: var(--color-white);
   --color-surface-muted: var(--color-grey-50);
   --color-text: var(--color-blue-950);
   --color-text-muted: hsl(229, 8%, 60%);
@@ -18,13 +18,17 @@
   --color-accent-hover: var(--color-red-400);
   --color-error: var(--color-red-400);
   --color-focus: var(--color-red-400);
+  --color-nav-overlay: hsl(229 31% 21% / 0.95);
+  --color-menu-border: hsla(229, 21%, 59%, 0.63);
 
   /* Fonts */
   --font-family-base: "Rubik", sans-serif;
-  --font-size-base: 1.125rem;
+  --font-size-base: 1rem;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --line-height-base: 1.5;
+
+  --fs-sm: clamp(1rem, 1.3vw, 1.25rem);
 
   /* Spacing scale */
   --space-1: 0.25rem;
@@ -38,8 +42,8 @@
 
   /* Layout */
   --container-max: 69.375rem;
-  --container-padding: 1rem;
-  --section-padding: clamp(2rem, 6vw, 5rem);
+  --container-padding: clamp(1.5rem, 5vw, 4rem);
+  --section-padding: clamp(1.5rem, 5vw, 4rem);
 
   /* Decorative */
   --radius-sm: 0.25rem;
@@ -47,3 +51,11 @@
   --radius-lg: 1rem;
   --shadow-sm: 0 0.25rem 0.75rem hsl(0 0% 0% / 0.08);
 }
+
+/* Breakpoints */
+//360px
+$breakpoint-mobile-sm: 22.5rem;
+//700px
+$breakpoint-mobile: 43.75rem;
+//900
+$breakpoint-mini-laptop: 56.25rem;

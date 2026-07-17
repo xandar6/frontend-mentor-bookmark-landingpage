@@ -1,0 +1,44 @@
+@use "../utilities/utilities";
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: clamp(var(--space-4), 3vw, var(--space-6));
+  border: 2px solid var(--button-background);
+  border-radius: var(--radius-sm);
+  background-color: var(--button-background);
+  color: var(--button-foreground);
+  box-shadow: 0 utilities.rem(8) utilities.rem(16) hsl(0 0% 0% / 0.1);
+  line-height: 1;
+  text-decoration: none;
+
+  @include utilities.interactive-transition;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--button-hover);
+    background-color: var(--color-surface);
+    color: var(--button-hover);
+    box-shadow: none;
+  }
+}
+
+.button--primary {
+  --button-background: var(--color-blue-600);
+  --button-foreground: var(--color-white);
+  --button-hover: var(--color-blue-600);
+}
+
+.button--secondary {
+  --button-background: var(--color-grey-50);
+  --button-foreground: var(--color-text);
+  --button-hover: var(--color-blue-950);
+}
+
+.button--accent {
+  --button-background: var(--color-red-400);
+  --button-foreground: var(--color-white);
+  --button-hover: var(--color-red-400);
+}
