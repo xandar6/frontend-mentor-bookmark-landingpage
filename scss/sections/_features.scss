@@ -1,0 +1,16 @@
+.features {
+  min-height: 100vh;
+  margin-block-start: calc(
+    (var(--section-spacing) * 2) + var(--shape-overhang)
+  );
+}
+
+.features__title {
+  text-align: center;
+}
+
+.features__description {
+  margin-block-start: var(--space-5);
+  margin-inline: auto;
+  text-align: center;
+}

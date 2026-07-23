@@ -1,0 +1,48 @@
+@use "../abstracts/breakpoints";
+@use "../abstracts/functions";
+
+.hero__content {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.hero__title {
+  font-size: clamp(functions.rem(30), 3.2vw, functions.rem(52));
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.hero__actions {
+  display: flex;
+  gap: clamp(1rem, 5vw, 2rem);
+  font-weight: var(--font-weight-medium);
+}
+
+.hero__media {
+  --illustration-shape-overhang: 1rem;
+}
+
+.hero__image {
+  width: min(functions.rem(677), 45vw);
+  max-width: none;
+}
+
+@media (max-width: breakpoints.$mini-laptop) {
+  .hero__media {
+    order: -1;
+    display: grid;
+    justify-items: center;
+    margin-block-end: var(--shape-overhang);
+  }
+
+  .hero__image {
+    width: min(100%, functions.rem(670));
+  }
+}
+
+@media (max-width: breakpoints.$mobile-sm) {
+  .hero__actions {
+    align-self: stretch;
+    flex-direction: column;
+  }
+}

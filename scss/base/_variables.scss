@@ -53,7 +53,7 @@
   --radius-lg: 1rem;
   --shadow-sm: 0 0.25rem 0.75rem hsl(0 0% 0% / 0.08);
 
-  // Project Specific
+  /* Project-specific */
   --shape-overhang: 1rem;
   --container-bleed: max(
     var(--container-padding),
@@ -61,11 +61,3 @@
   );
   --illustration-shape-overhang: 1rem;
 }
-
-/* Breakpoints */
-//360px
-$breakpoint-mobile-sm: 22.5rem;
-//700px
-$breakpoint-mobile: 43.75rem;
-//900
-$breakpoint-mini-laptop: 56.25rem;

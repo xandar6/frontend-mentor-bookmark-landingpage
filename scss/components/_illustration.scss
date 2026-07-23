@@ -1,4 +1,4 @@
-@use "../utilities/utilities";
+@use "../abstracts/functions";
 
 .illustration-frame {
   min-width: 0;
@@ -13,19 +13,19 @@
     width: calc(80% + var(--container-bleed));
 
     height: 100%;
-    max-height: utilities.rem(345);
+    max-height: functions.rem(345);
     background-color: var(--color-blue-600);
   }
 }
 
 .illustration-frame--shape-end::before {
   inset-inline-end: calc(var(--container-bleed) * -1);
-  border-start-start-radius: utilities.rem(180);
-  border-end-start-radius: utilities.rem(180);
+  border-start-start-radius: functions.rem(180);
+  border-end-start-radius: functions.rem(180);
 }
 
 .illustration-frame--shape-start::before {
   inset-inline-start: calc(var(--container-bleed) * -1);
-  border-end-end-radius: utilities.rem(180);
-  border-start-end-radius: utilities.rem(180);
+  border-end-end-radius: functions.rem(180);
+  border-start-end-radius: functions.rem(180);
 }

@@ -1,0 +1,27 @@
+.logo {
+  --logo-wordmark-color: var(--color-blue-950);
+  --logo-circle-color: var(--color-blue-600);
+  --logo-symbol-color: var(--color-white);
+
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+}
+
+.logo__wordmark,
+.logo__circle,
+.logo__symbol {
+  transition: fill 200ms ease;
+}
+
+.logo__wordmark {
+  fill: var(--logo-wordmark-color);
+}
+
+.logo__circle {
+  fill: var(--logo-circle-color);
+}
+
+.logo__symbol {
+  fill: var(--logo-symbol-color);
+}

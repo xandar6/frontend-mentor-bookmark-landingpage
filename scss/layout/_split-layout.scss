@@ -1,4 +1,4 @@
-@use "../base/variables" as *;
+@use "../abstracts/breakpoints";
 
 .split-layout {
   display: grid;
@@ -6,7 +6,7 @@
   align-items: center;
   gap: calc(var(--illustration-shape-overhang) + var(--section-spacing));
 
-  @media (max-width: $breakpoint-mini-laptop) {
+  @media (max-width: breakpoints.$mini-laptop) {
     grid-template-columns: 1fr;
   }
 }
@@ -16,7 +16,7 @@
   gap: var(--space-6);
   justify-items: start;
 
-  @media (max-width: $breakpoint-mini-laptop) {
+  @media (max-width: breakpoints.$mini-laptop) {
     text-align: center;
     place-items: center;
   }

@@ -1,0 +1,68 @@
+@use "../abstracts/breakpoints";
+@use "../abstracts/functions";
+
+.tabs {
+  margin-block-start: var(--section-spacing);
+}
+
+.tabs__list {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  border-block-end: 1px solid var(--color-menu-border);
+}
+
+.tabs__list > li {
+  flex: 1;
+}
+
+.tabs__tab {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  min-block-size: var(--space-8);
+}
+
+.tabs__tab.is-active {
+  border-block-end: 3px solid var(--color-red-400);
+}
+
+.tabs__panels {
+  margin-block-start: var(--section-spacing);
+}
+
+.tabs__panel-media {
+  --illustration-shape-overhang: 5.5rem;
+}
+
+.tabs__panel-image {
+  inline-size: min(functions.rem(500), 45vw);
+}
+
+@media (max-width: breakpoints.$mini-laptop) {
+  .tabs__panel-media {
+    display: grid;
+    place-items: center;
+  }
+
+  .tabs__panel-image {
+    inline-size: min(100%, functions.rem(536));
+  }
+}
+
+@media (max-width: breakpoints.$mobile) {
+  .tabs__list {
+    flex-direction: column;
+    border-block-start: 1px solid var(--color-menu-border);
+    border-block-end: 0;
+  }
+
+  .tabs__list > li {
+    border-block-end: 1px solid var(--color-menu-border);
+  }
+
+  .tabs__tab {
+    inline-size: fit-content;
+    margin-inline: auto;
+  }
+}

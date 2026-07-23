@@ -1,9 +1,21 @@
+@use "../abstracts/functions";
+
+html.has-open-menu,
+body.has-open-menu {
+  overflow: hidden;
+}
+
 body {
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   background-color: var(--color-surface);
   color: var(--color-text);
+}
+
+h2 {
+  font-size: clamp(functions.rem(24), 2.5vw, functions.rem(38));
+  font-weight: var(--font-weight-medium);
 }
 
 a {
