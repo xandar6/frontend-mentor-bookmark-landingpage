@@ -1,0 +1,23 @@
+@use "../base/variables" as *;
+
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--illustration-shape-overhang) + var(--section-spacing));
+
+  @media (max-width: $breakpoint-mini-laptop) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.split-layout__content {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: start;
+
+  @media (max-width: $breakpoint-mini-laptop) {
+    text-align: center;
+    place-items: center;
+  }
+}

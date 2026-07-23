@@ -5,11 +5,11 @@ console.log(
 /* -------------------------------------------------------------------------- */
 /* HEADER                                                                     */
 /* -------------------------------------------------------------------------- */
-const btnMenuToggle = document.querySelector(".btn-menu-toggle");
-const primaryHeader = document.querySelector(".primary-header");
-const primaryNav = document.querySelector(".primary-nav");
+const btnMenuToggle = document.querySelector(".site-header__menu-toggle");
+const primaryHeader = document.querySelector(".site-header");
+const primaryNav = document.querySelector(".site-header__nav");
 const btnMenuToggleImg = btnMenuToggle?.querySelector("img");
-const navList = document.querySelectorAll(".nav-list .nav-link");
+const navList = document.querySelectorAll(".site-header__nav-link");
 const mobileMenuQuery = window.matchMedia("(max-width: 43.75rem)");
 const menuIcons = {
   open: "images/icon-close.svg",
@@ -62,7 +62,7 @@ function setMobileMenuState(isOpen, options = {}) {
   if (isOpen && options.moveFocus && isMobileMenu()) {
     menuFocusTimer = window.setTimeout(() => {
       if (isMobileMenuOpen() && isMobileMenu()) {
-        primaryNav.querySelector(".nav-link")?.focus();
+        primaryNav.querySelector(".site-header__nav-link")?.focus();
       }
     }, menuTransitionDuration);
   }

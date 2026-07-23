@@ -24,6 +24,15 @@
   color: var(--color-text-muted);
 }
 
+.font-sm {
+  font-size: 0.938rem;
+}
+
+.section-info {
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  max-width: 47ch;
+}
+
 @function rem($pixel) {
   @return math.div($pixel, 16) + rem;
 }

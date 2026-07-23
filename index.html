@@ -10,7 +10,7 @@
     <script src="js/script.js" defer></script>
   </head>
   <body>
-    <header class="primary-header">
+    <header class="site-header">
       <a href="#" class="logo" aria-label="Bookmark home">
         <svg
           width="148"
@@ -35,34 +35,38 @@
           </g>
         </svg>
       </a>
-      <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="#">Features</a></li>
-          <li><a class="nav-link" href="#">Pricing</a></li>
-          <li><a class="nav-link" href="#">Contact</a></li>
+      <nav
+        class="site-header__nav"
+        id="primary-navigation"
+        aria-label="Primary"
+      >
+        <ul class="site-header__nav-list">
+          <li><a class="site-header__nav-link" href="#">Features</a></li>
+          <li><a class="site-header__nav-link" href="#">Pricing</a></li>
+          <li><a class="site-header__nav-link" href="#">Contact</a></li>
           <li>
             <a
-              class="nav-link nav-link--button button button--accent"
+              class="site-header__nav-link site-header__nav-link--button button button--accent"
               href="#"
               >Login</a
             >
           </li>
         </ul>
-        <ul class="social-list">
+        <ul class="site-header__social-list">
           <li>
-            <a class="social-link" href="#" aria-label="Facebook">
+            <a class="site-header__social-link" href="#" aria-label="Facebook">
               <img src="images/icon-facebook.svg" alt="" />
             </a>
           </li>
           <li>
-            <a class="social-link" href="#" aria-label="Twitter">
+            <a class="site-header__social-link" href="#" aria-label="Twitter">
               <img src="images/icon-twitter.svg" alt="" />
             </a>
           </li>
         </ul>
       </nav>
       <button
-        class="btn-menu-toggle"
+        class="site-header__menu-toggle"
         type="button"
         aria-label="Open menu"
         aria-controls="primary-navigation"
@@ -73,27 +77,108 @@
     </header>
 
     <main class="site-main container">
-      <section class="section-hero">
-        <div class="column-left">
-          <h1 class="hero-title">A Simple Bookmark Manager</h1>
-          <p class="hero-info text-muted">
+      <section class="hero split-layout">
+        <div class="hero__content split-layout__content">
+          <h1 class="hero__title">A Simple Bookmark Manager</h1>
+          <p class="hero__description text-muted section-info">
             A clean and simple interface to organize your favourite websites.
             Open a new browser tab and see your sites load instantly. Try it for
             free.
           </p>
-          <div class="hero-download-btn-group">
+          <div class="hero__actions font-sm">
             <button class="button button--primary">Get it on Chrome</button>
             <button class="button button--secondary">Get it on Firefox</button>
           </div>
         </div>
-        <div class="column-right">
-          <img class="hero-img" src="images/illustration-hero.svg" alt="" />
+        <div
+          class="hero__media illustration-frame illustration-frame--shape-end"
+        >
+          <img
+            width="657"
+            height="466"
+            class="hero__image"
+            src="images/illustration-hero.svg"
+            alt=""
+          />
         </div>
       </section>
-      <!-- <section class="section-features">
-        <div class="col-left"></div>
-        <div class="col-right"></div>
-      </section> -->
+
+      <section class="features">
+        <h2 class="features__title">Features</h2>
+        <p class="features__description text-muted section-info">
+          Our aim is to make it quick and easy for you to access your favourite
+          websites. Your bookmarks sync between your devices so you can access
+          them on the go.
+        </p>
+        <div class="tabs">
+          <ul class="tabs__list font-sm" role="tablist">
+            <li>
+              <button
+                id="tab-simple-bookmarking"
+                class="tabs__tab text-muted is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-simple-bookmarking"
+              >
+                Simple Bookmarking
+              </button>
+            </li>
+            <li>
+              <button
+                id="tab-speedy-searching"
+                class="tabs__tab text-muted"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-speedy-searching"
+              >
+                Speedy Searching
+              </button>
+            </li>
+            <li>
+              <button
+                id="tab-easy-sharing"
+                class="tabs__tab text-muted"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-easy-sharing"
+              >
+                Easy Sharing
+              </button>
+            </li>
+          </ul>
+          <div class="tabs__panels">
+            <div
+              id="panel-simple-bookmarking"
+              class="tabs__panel split-layout"
+              role="tabpanel"
+              aria-labelledby="tab-simple-bookmarking"
+            >
+              <div
+                class="tabs__panel-media illustration-frame illustration-frame--shape-start"
+              >
+                <img
+                  width="536"
+                  height="346"
+                  class="tabs__panel-image"
+                  src="images/illustration-features-tab-1.svg"
+                  alt=""
+                />
+              </div>
+              <div class="tabs__panel-content split-layout__content">
+                <h2 class="tabs__panel-title">Bookmark in one click</h2>
+                <p class="tabs__panel-info text-muted section-info">
+                  Organize your bookmarks however you like. Our simple
+                  drag-and-drop interface gives you complete control over how
+                  you manage your favourite sites.
+                </p>
+                <button class="tabs__panel-button button button--primary">
+                  More Info
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
