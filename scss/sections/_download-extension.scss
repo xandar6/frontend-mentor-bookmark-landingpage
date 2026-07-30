@@ -1,0 +1,67 @@
+@use "../abstracts/breakpoints";
+
+.download-extension {
+  margin-block-start: var(--section-top-margin);
+}
+
+.download-extension__cards {
+  margin-block-start: var(--section-spacing);
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.extension-card {
+  box-shadow: var(--shadow-sm);
+  margin-block-start: var(--card-offset, 0);
+  border-radius: var(--radius-md);
+}
+
+.extension-card:nth-child(2) {
+  --card-offset: 2rem;
+}
+
+.extension-card:nth-child(3) {
+  --card-offset: 4rem;
+}
+
+.extension-card__header {
+  text-align: center;
+}
+
+.extension-card__header,
+.extension-card__footer {
+  padding-inline: var(--space-5);
+  padding-block: var(--space-6);
+}
+
+.extension-card__logo {
+  margin: 0 auto;
+}
+
+.extension-card__title {
+  margin-block-start: var(--space-5);
+  font-weight: var(--font-weight-medium);
+}
+
+.extension-card__version {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.extension-card__button {
+  width: 100%;
+}
+
+@media (width < breakpoints.$tablet) {
+  .download-extension__cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .extension-card {
+    margin-block-start: 0;
+  }
+}

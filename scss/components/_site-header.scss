@@ -1,6 +1,7 @@
 @use "../abstracts/functions";
 @use "../abstracts/breakpoints";
 @use "../abstracts/mixins";
+@use "../base/variables";
 
 .site-header {
   position: relative;
@@ -26,7 +27,7 @@
   justify-content: center;
   min-height: functions.rem(44);
   color: inherit;
-  font-size: functions.rem(13);
+  font-size: var(--fs-sm);
   font-weight: var(--font-weight-medium);
   line-height: 1;
   letter-spacing: 0.12em;
@@ -79,7 +80,7 @@
   }
 }
 
-@media (max-width: breakpoints.$mobile) {
+@media (max-width: breakpoints.$tablet) {
   .site-header {
     --mobile-header-size: #{functions.rem(106)};
 

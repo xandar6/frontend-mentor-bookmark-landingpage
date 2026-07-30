@@ -4,16 +4,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: calc(var(--illustration-shape-overhang) + var(--section-spacing));
+  gap: var(--section-spacing);
 
   @media (max-width: breakpoints.$mini-laptop) {
     grid-template-columns: 1fr;
+    gap: calc(var(--illustration-shape-overhang) + var(--section-spacing));
   }
 }
 
 .split-layout__content {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-5);
   justify-items: start;
 
   @media (max-width: breakpoints.$mini-laptop) {

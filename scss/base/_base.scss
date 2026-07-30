@@ -1,5 +1,9 @@
 @use "../abstracts/functions";
 
+html,
+body {
+  overflow-x: clip;
+}
 html.has-open-menu,
 body.has-open-menu {
   overflow: hidden;
@@ -14,6 +18,11 @@ body {
 }
 
 h2 {
+  text-align: center;
+}
+
+h2,
+h3 {
   font-size: clamp(functions.rem(24), 2.5vw, functions.rem(38));
   font-weight: var(--font-weight-medium);
 }
@@ -46,4 +55,8 @@ button {
 ::selection {
   background-color: var(--color-accent);
   color: var(--color-white);
+}
+
+footer {
+  min-block-size: 100dvh;
 }

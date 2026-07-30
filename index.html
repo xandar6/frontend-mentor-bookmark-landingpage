@@ -85,7 +85,7 @@
             Open a new browser tab and see your sites load instantly. Try it for
             free.
           </p>
-          <div class="hero__actions font-sm">
+          <div class="hero__actions">
             <button class="button button--primary">Get it on Chrome</button>
             <button class="button button--secondary">Get it on Firefox</button>
           </div>
@@ -104,27 +104,33 @@
       </section>
 
       <section class="features">
-        <h2 class="features__title">Features</h2>
-        <p class="features__description text-muted section-info">
+        <h2>Features</h2>
+        <p class="text-muted section-info section-info-center">
           Our aim is to make it quick and easy for you to access your favourite
           websites. Your bookmarks sync between your devices so you can access
           them on the go.
         </p>
         <div class="tabs">
-          <ul class="tabs__list font-sm" role="tablist">
-            <li>
+          <ul
+            class="tabs__list"
+            role="tablist"
+            aria-labelledby="features-title"
+          >
+            <li role="presentation">
               <button
+                type="button"
                 id="tab-simple-bookmarking"
-                class="tabs__tab text-muted is-active"
+                class="tabs__tab text-muted"
                 role="tab"
-                aria-selected="true"
+                aria-selected="false"
                 aria-controls="panel-simple-bookmarking"
               >
                 Simple Bookmarking
               </button>
             </li>
-            <li>
+            <li role="presentation">
               <button
+                type="button"
                 id="tab-speedy-searching"
                 class="tabs__tab text-muted"
                 role="tab"
@@ -134,8 +140,9 @@
                 Speedy Searching
               </button>
             </li>
-            <li>
+            <li role="presentation">
               <button
+                type="button"
                 id="tab-easy-sharing"
                 class="tabs__tab text-muted"
                 role="tab"
@@ -152,6 +159,7 @@
               class="tabs__panel split-layout"
               role="tabpanel"
               aria-labelledby="tab-simple-bookmarking"
+              tabindex="0"
             >
               <div
                 class="tabs__panel-media illustration-frame illustration-frame--shape-start"
@@ -165,7 +173,7 @@
                 />
               </div>
               <div class="tabs__panel-content split-layout__content">
-                <h2 class="tabs__panel-title">Bookmark in one click</h2>
+                <h3 class="tabs__panel-title">Bookmark in one click</h3>
                 <p class="tabs__panel-info text-muted section-info">
                   Organize your bookmarks however you like. Our simple
                   drag-and-drop interface gives you complete control over how
@@ -176,9 +184,136 @@
                 </button>
               </div>
             </div>
+            <div
+              id="panel-speedy-searching"
+              class="tabs__panel split-layout"
+              role="tabpanel"
+              aria-labelledby="tab-speedy-searching"
+              tabindex="0"
+            >
+              <div
+                class="tabs__panel-media illustration-frame illustration-frame--shape-start"
+              >
+                <img
+                  width="478"
+                  height="416"
+                  class="tabs__panel-image"
+                  src="images/illustration-features-tab-2.svg"
+                  alt=""
+                />
+              </div>
+              <div class="tabs__panel-content split-layout__content">
+                <h3 class="tabs__panel-title">Intelligent search</h3>
+                <p class="tabs__panel-info text-muted section-info">
+                  Our powerful search feature will help you find saved sites in
+                  no time at all. No need to trawl through all of your
+                  bookmarks.
+                </p>
+                <button class="tabs__panel-button button button--primary">
+                  More Info
+                </button>
+              </div>
+            </div>
+            <div
+              id="panel-easy-sharing"
+              class="tabs__panel split-layout"
+              role="tabpanel"
+              aria-labelledby="tab-easy-sharing"
+              tabindex="0"
+            >
+              <div
+                class="tabs__panel-media illustration-frame illustration-frame--shape-start"
+              >
+                <img
+                  width="440"
+                  height="380"
+                  class="tabs__panel-image"
+                  src="images/illustration-features-tab-3.svg"
+                  alt=""
+                />
+              </div>
+              <div class="tabs__panel-content split-layout__content">
+                <h3 class="tabs__panel-title">Share your bookmarks</h3>
+                <p class="tabs__panel-info text-muted section-info">
+                  Easily share your bookmarks and collections with others.
+                  Create a shareable link that you can send at the click of a
+                  button.
+                </p>
+                <button class="tabs__panel-button button button--primary">
+                  More Info
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="download-extension">
+        <h2>Download the extension</h2>
+        <p class="text-muted section-info section-info-center">
+          We’ve got more browsers in the pipeline. Please do let us know if
+          you’ve got a favourite you’d like us to prioritize.
+        </p>
+        <div class="download-extension__cards">
+          <!-- Card Chrome -->
+          <div class="extension-card">
+            <div class="extension-card__header">
+              <img
+                src="images/logo-chrome.svg"
+                alt="google chrome logo"
+                class="extension-card__logo"
+              />
+              <p class="extension-card__title">Add to Chrome</p>
+              <p class="extension-card__version text-muted">Minimum version 6.2</p>
+            </div>
+            <img src="images/bg-dots.svg" alt="" class="extension-card__divider" />
+            <div class="extension-card__footer">
+              <button type="button" class="extension-card__button button button--primary">
+                Add &amp; Install Extension
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Firefox -->
+          <div class="extension-card">
+            <div class="extension-card__header">
+              <img
+                src="images/logo-firefox.svg"
+                alt="firefox logo"
+                class="extension-card__logo"
+              />
+              <p class="extension-card__title">Add to Firefox</p>
+              <p class="extension-card__version text-muted">Minimum version 5.5</p>
+            </div>
+            <img src="images/bg-dots.svg" alt="" class="extension-card__divider" />
+            <div class="extension-card__footer">
+              <button type="button" class="extension-card__button button button--primary">
+                Add &amp; Install Extension
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Opera -->
+          <div class="extension-card">
+            <div class="extension-card__header">
+              <img
+                src="images/logo-opera.svg"
+                alt="opera logo"
+                class="extension-card__logo"
+              />
+              <p class="extension-card__title">Add to Opera</p>
+              <p class="extension-card__version text-muted">Minimum version 4.6</p>
+            </div>
+            <img src="images/bg-dots.svg" alt="" class="extension-card__divider" />
+            <div class="extension-card__footer">
+              <button type="button" class="extension-card__button button button--primary">
+                Add &amp; Install Extension
+              </button>
+            </div>
           </div>
         </div>
       </section>
     </main>
+    <footer></footer>
   </body>
 </html>

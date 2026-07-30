@@ -1,7 +1,7 @@
 @use "../abstracts/functions";
 
 .illustration-frame {
-  min-width: 0;
+  min-inline-size: 0;
   position: relative;
   isolation: isolate;
 
@@ -10,10 +10,10 @@
     position: absolute;
     inset-block-end: calc(var(--illustration-shape-overhang) * -1);
     z-index: -1;
-    width: calc(80% + var(--container-bleed));
+    inline-size: calc(80% + var(--container-bleed));
 
-    height: 100%;
-    max-height: functions.rem(345);
+    block-size: 100%;
+    max-block-size: functions.rem(345);
     background-color: var(--color-blue-600);
   }
 }

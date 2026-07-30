@@ -28,6 +28,9 @@
   --font-weight-medium: 500;
   --line-height-base: 1.5;
 
+  --fs-sm: 0.8125rem;
+  --fs-md: clamp(1rem, 1.3vw, 1.25rem);
+
   /* Spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -41,6 +44,9 @@
   --space-10: 6rem;
 
   --section-spacing: var(--space-8);
+  --section-top-margin: calc(
+    var(--illustration-shape-overhang) + var(--section-spacing)
+  );
 
   /* Layout */
   --container-max: 69.375rem;
@@ -54,10 +60,10 @@
   --shadow-sm: 0 0.25rem 0.75rem hsl(0 0% 0% / 0.08);
 
   /* Project-specific */
-  --shape-overhang: 1rem;
+  // --shape-overhang: 1rem;
   --container-bleed: max(
     var(--container-padding),
     calc((100vw - var(--container-max)) / 2)
   );
-  --illustration-shape-overhang: 1rem;
+  --illustration-shape-overhang: 3rem;
 }

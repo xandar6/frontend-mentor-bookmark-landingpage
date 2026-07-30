@@ -117,3 +117,87 @@ function isMobileMenuOpen() {
 function isMobileMenu() {
   return mobileMenuQuery.matches;
 }
+
+/* -------------------------------------------------------------------------- */
+/* TABS                                                                     */
+/* -------------------------------------------------------------------------- */
+
+const tabsContainer = document.querySelector(".tabs");
+const tabsList = tabsContainer.querySelector(".tabs__list");
+const tabsButtons = tabsList.querySelectorAll(".tabs__tab");
+const tabsPanels = tabsContainer.querySelectorAll(".tabs__panel");
+
+initTabs();
+
+function initTabs() {
+  const firstTab = tabsButtons[0];
+  if (firstTab) activateTab(firstTab);
+  tabsList.addEventListener("click", (e) => handleTabsClick(e));
+  tabsList.addEventListener("keydown", (e) => handleTabsKeyDown(e));
+}
+
+function handleTabsClick(event) {
+  const clickedTab = event.target.closest(".tabs__tab");
+  activateTab(clickedTab);
+}
+
+function handleTabsKeyDown(event) {
+  const allowedKeys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+  const pressedKey = event.key;
+  if (!allowedKeys.includes(pressedKey)) return;
+  event.preventDefault();
+
+  const currentTabIndex = [...tabsButtons].indexOf(event.target);
+  const nextTab = getNextTab(pressedKey, currentTabIndex);
+  activateTab(nextTab);
+  nextTab.focus();
+}
+
+function activateTab(clickedTab) {
+  if (!clickedTab || clickedTab.getAttribute("aria-selected") === "true")
+    return;
+  const targetPanel = getPanelForTab(clickedTab);
+  if (!targetPanel) return;
+
+  tabsPanels.forEach((panel) => {
+    panel.classList.add("hidden");
+  });
+
+  targetPanel.classList.remove("hidden");
+
+  tabsButtons.forEach((tab) => {
+    tab.setAttribute("aria-selected", "false");
+    tab.setAttribute("tabindex", "-1");
+  });
+
+  clickedTab.setAttribute("aria-selected", "true");
+  clickedTab.setAttribute("tabindex", "0");
+}
+
+function getPanelForTab(clickedTab) {
+  const activePanelId = "#" + clickedTab.getAttribute("aria-controls");
+  const activePanel = tabsContainer.querySelector(activePanelId);
+  return activePanel;
+}
+
+function getNextTab(pressedKey, currTabIndex) {
+  let nextTabIndex;
+  switch (pressedKey) {
+    case "ArrowRight":
+      nextTabIndex = (currTabIndex + 1) % tabsButtons.length;
+      break;
+    case "ArrowLeft":
+      nextTabIndex =
+        (currTabIndex - 1 + tabsButtons.length) % tabsButtons.length;
+      break;
+    case "Home":
+      nextTabIndex = 0;
+      break;
+    case "End":
+      nextTabIndex = tabsButtons.length - 1;
+      break;
+    default:
+      break;
+  }
+  return tabsButtons[nextTabIndex];
+}

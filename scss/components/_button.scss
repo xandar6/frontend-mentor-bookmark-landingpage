@@ -43,3 +43,9 @@
   --button-foreground: var(--color-white);
   --button-hover: var(--color-red-400);
 }
+
+.button--primary,
+.button--secondary {
+  font-size: functions.rem(13);
+  min-inline-size: fit-content;
+}

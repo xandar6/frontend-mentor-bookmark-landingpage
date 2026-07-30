@@ -27,8 +27,14 @@
 }
 
 .section-info {
-  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-size: var(--fs-md);
   max-width: 47ch;
+}
+
+.section-info-center {
+  margin-block-start: var(--space-5);
+  margin-inline: auto;
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -39,5 +45,7 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
   }
 }

@@ -40,7 +40,7 @@
   }
 }
 
-@media (max-width: breakpoints.$mobile-sm) {
+@media (max-width: breakpoints.$mobile) {
   .hero__actions {
     align-self: stretch;
     flex-direction: column;
