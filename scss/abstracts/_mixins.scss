@@ -5,3 +5,11 @@
     box-shadow 200ms ease,
     color 200ms ease;
 }
+
+@mixin hover-accent {
+  transition: color 200ms ease;
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent-hover);
+  }
+}

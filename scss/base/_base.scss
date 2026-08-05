@@ -47,6 +47,10 @@ button {
   color: inherit;
 }
 
+section {
+  margin-block-start: var(--section-top-margin);
+}
+
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 4px;

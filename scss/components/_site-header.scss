@@ -26,19 +26,14 @@
   align-items: center;
   justify-content: center;
   min-height: functions.rem(44);
-  color: inherit;
+  // color: inherit;
   font-size: var(--fs-sm);
   font-weight: var(--font-weight-medium);
   line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 
-  @include mixins.interactive-transition;
-
-  &:hover,
-  &:focus-visible {
-    color: var(--color-accent-hover);
-  }
+  // @include mixins.interactive-transition;
 }
 
 .site-header__social-list {

@@ -1,5 +1,6 @@
 @use "../abstracts/breakpoints";
 @use "../abstracts/functions";
+@use "../abstracts/mixins";
 
 .tabs {
   margin-block-start: var(--section-spacing);
@@ -22,10 +23,13 @@
   place-items: center;
   inline-size: 100%;
   min-block-size: var(--space-8);
+
+  @include mixins.hover-accent;
 }
 
 .tabs__tab[aria-selected="true"] {
   border-block-end: 3px solid var(--color-red-400);
+  color: var(--color-text);
 }
 
 .tabs__panels {

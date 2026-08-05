@@ -45,7 +45,8 @@
 }
 
 .button--primary,
-.button--secondary {
+.button--secondary,
+.button--accent {
   font-size: functions.rem(13);
   min-inline-size: fit-content;
 }

@@ -76,8 +76,8 @@
       </button>
     </header>
 
-    <main class="site-main container">
-      <section class="hero split-layout">
+    <main class="site-main">
+      <section class="hero split-layout container">
         <div class="hero__content split-layout__content">
           <h1 class="hero__title">A Simple Bookmark Manager</h1>
           <p class="hero__description text-muted section-info">
@@ -103,7 +103,7 @@
         </div>
       </section>
 
-      <section class="features">
+      <section class="features container">
         <h2>Features</h2>
         <p class="text-muted section-info section-info-center">
           Our aim is to make it quick and easy for you to access your favourite
@@ -248,7 +248,7 @@
         </div>
       </section>
 
-      <section class="download-extension">
+      <section class="download-extension container">
         <h2>Download the extension</h2>
         <p class="text-muted section-info section-info-center">
           We’ve got more browsers in the pipeline. Please do let us know if
@@ -264,11 +264,20 @@
                 class="extension-card__logo"
               />
               <p class="extension-card__title">Add to Chrome</p>
-              <p class="extension-card__version text-muted">Minimum version 6.2</p>
+              <p class="extension-card__version text-muted">
+                Minimum version 6.2
+              </p>
             </div>
-            <img src="images/bg-dots.svg" alt="" class="extension-card__divider" />
+            <img
+              src="images/bg-dots.svg"
+              alt=""
+              class="extension-card__divider"
+            />
             <div class="extension-card__footer">
-              <button type="button" class="extension-card__button button button--primary">
+              <button
+                type="button"
+                class="extension-card__button button button--primary"
+              >
                 Add &amp; Install Extension
               </button>
             </div>
@@ -283,11 +292,20 @@
                 class="extension-card__logo"
               />
               <p class="extension-card__title">Add to Firefox</p>
-              <p class="extension-card__version text-muted">Minimum version 5.5</p>
+              <p class="extension-card__version text-muted">
+                Minimum version 5.5
+              </p>
             </div>
-            <img src="images/bg-dots.svg" alt="" class="extension-card__divider" />
+            <img
+              src="images/bg-dots.svg"
+              alt=""
+              class="extension-card__divider"
+            />
             <div class="extension-card__footer">
-              <button type="button" class="extension-card__button button button--primary">
+              <button
+                type="button"
+                class="extension-card__button button button--primary"
+              >
                 Add &amp; Install Extension
               </button>
             </div>
@@ -302,16 +320,150 @@
                 class="extension-card__logo"
               />
               <p class="extension-card__title">Add to Opera</p>
-              <p class="extension-card__version text-muted">Minimum version 4.6</p>
+              <p class="extension-card__version text-muted">
+                Minimum version 4.6
+              </p>
             </div>
-            <img src="images/bg-dots.svg" alt="" class="extension-card__divider" />
+            <img
+              src="images/bg-dots.svg"
+              alt=""
+              class="extension-card__divider"
+            />
             <div class="extension-card__footer">
-              <button type="button" class="extension-card__button button button--primary">
+              <button
+                type="button"
+                class="extension-card__button button button--primary"
+              >
                 Add &amp; Install Extension
               </button>
             </div>
           </div>
         </div>
+      </section>
+      <section class="faq container">
+        <h2>Frequently asked questions</h2>
+        <p class="text-muted section-info section-info-center">
+          Here are some of our FAQs. If you have any other questions you’d like
+          answered please feel free to email us.
+        </p>
+        <div class="accordion-wrapper">
+          <div class="accordion">
+            <h3>
+              <button
+                class="accordion-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-1"
+              >
+                What is bookmark?
+              </button>
+            </h3>
+            <div id="faq-panel-1" class="accordion-panel" hidden>
+              <div class="accordion-panel-content text-muted">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce
+                tincidunt justo eget ultricies fringilla. Phasellus blandit
+                ipsum quis quam ornare mattis.
+              </div>
+            </div>
+          </div>
+          <div class="accordion">
+            <h3>
+              <button
+                class="accordion-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-2"
+              >
+                How can I request a new browser?
+              </button>
+            </h3>
+            <div id="faq-panel-2" class="accordion-panel" hidden>
+              <div class="accordion-panel-content text-muted">
+                Vivamus luctus eros aliquet convallis ultricies. Mauris augue
+                massa, ultricies non ligula. Suspendisse imperdiet. Vivamus
+                luctus eros aliquet convallis ultricies. Mauris augue massa,
+                ultricies non ligula. Suspendisse imperdie tVivamus luctus eros
+                aliquet convallis ultricies. Mauris augue massa, ultricies non
+                ligula.
+              </div>
+            </div>
+          </div>
+          <div class="accordion">
+            <h3>
+              <button
+                class="accordion-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-3"
+              >
+                Is there a mobile app?
+              </button>
+            </h3>
+            <div id="faq-panel-3" class="accordion-panel" hidden>
+              <div class="accordion-panel-content text-muted">
+                Sed consectetur quam id neque fermentum accumsan. Praesent
+                luctus vestibulum dolor, ut condimentum urna vulputate eget.
+                Cras in ligula quis est pharetra mattis sit amet pharetra purus.
+                Sed sollicitudin ex et ultricies bibendum.
+              </div>
+            </div>
+          </div>
+          <div class="accordion">
+            <h3>
+              <button
+                class="accordion-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-4"
+              >
+                What about other Chromium browsers?
+              </button>
+            </h3>
+            <div id="faq-panel-4" class="accordion-panel" hidden>
+              <div class="accordion-panel-content text-muted">
+                Integer condimentum ipsum id imperdiet finibus. Vivamus in
+                placerat mi, at euismod dui. Aliquam vitae neque eget nisl
+                gravida pellentesque non ut velit.
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="info-button button button--primary" type="button">
+          More Info
+        </button>
+      </section>
+      <section class="contact">
+        <p class="contact__subtext">35,000 + already joined</p>
+        <h2 class="contact__title">Stay up-to-date with what we're doing</h2>
+        <form class="contact__form" action="" novalidate>
+          <div class="contact__field">
+            <label for="email" class="sr-only">Email Address</label>
+            <div class="contact__input-wrapper">
+              <input
+                class="contact__email"
+                type="email"
+                name="email"
+                id="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                aria-describedby="email-error"
+                required
+              />
+              <span class="contact__error-icon"
+                ><img src="images/icon-error.svg" alt=""
+              /></span>
+            </div>
+            <span id="email-error" class="contact__error-message"
+              >Whoops, make sure it's an email</span
+            >
+          </div>
+          <button
+            class="contact__btn-submit button button--accent"
+            type="submit"
+          >
+            Contact us
+          </button>
+        </form>
       </section>
     </main>
     <footer></footer>

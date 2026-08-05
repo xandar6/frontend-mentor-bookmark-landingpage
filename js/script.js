@@ -119,7 +119,7 @@ function isMobileMenu() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* TABS                                                                     */
+/* TABS                                                                       */
 /* -------------------------------------------------------------------------- */
 
 const tabsContainer = document.querySelector(".tabs");
@@ -200,4 +200,141 @@ function getNextTab(pressedKey, currTabIndex) {
       break;
   }
   return tabsButtons[nextTabIndex];
+}
+
+/* -------------------------------------------------------------------------- */
+/* ACCORDION                                                                  */
+/* -------------------------------------------------------------------------- */
+
+// Store every accordion item so the same behaviour can be added to each one.
+const accordionList = document.querySelectorAll(".accordion");
+
+initAccordion();
+
+function initAccordion() {
+  // Each question button controls the accordion item that contains it.
+  accordionList.forEach((accordion) => {
+    const accordionButton = accordion.querySelector(".accordion-button");
+    accordionButton.addEventListener("click", () => handleAccordion(accordion));
+  });
+}
+
+function handleAccordion(accordion) {
+  // This is a single-open accordion, so close any other open question first.
+  resetAccordion(accordion);
+
+  // Clicking the current question toggles it between open and closed.
+  if (accordion.classList.contains("is-open")) {
+    closeAccordion(accordion);
+  } else {
+    openAccordion(accordion);
+  }
+}
+
+function resetAccordion(currentAccordion) {
+  // closeAccordion ignores items that are already closed, so it is safe to
+  // check every item except the one the user just clicked.
+  accordionList.forEach((accordion) => {
+    if (accordion !== currentAccordion) {
+      closeAccordion(accordion);
+    }
+  });
+}
+
+function closeAccordion(accordion) {
+  // Avoid adding transition listeners to an item that is already closed.
+  if (!accordion.classList.contains("is-open")) return;
+
+  const accordionPanel = accordion.querySelector(".accordion-panel");
+  const accordionButton = accordion.querySelector(".accordion-button");
+
+  // Wait for the CSS closing animation to finish before adding `hidden`.
+  // Adding `hidden` now would set display: none and skip the animation.
+  accordionPanel.addEventListener("transitionend", handlePanelTransition);
+
+  // Keep the visual state and the state announced by screen readers in sync.
+  accordionButton.setAttribute("aria-expanded", "false");
+  accordion.classList.remove("is-open");
+}
+
+function openAccordion(accordion) {
+  const accordionPanel = accordion.querySelector(".accordion-panel");
+  const accordionButton = accordion.querySelector(".accordion-button");
+
+  accordionButton.setAttribute("aria-expanded", "true");
+
+  // Make the answer available before starting its opening animation.
+  accordionPanel.hidden = false;
+
+  // Two animation frames give the browser time to render the panel in its
+  // collapsed 0fr state. Adding is-open afterward animates it toward 1fr.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      accordion.classList.add("is-open");
+    });
+  });
+}
+
+function handlePanelTransition(event) {
+  const accordionPanel = event.currentTarget;
+
+  // The answer content also has a padding transition, and its event bubbles
+  // upward. Only handle the panel's grid-row transition.
+  if (
+    event.target !== accordionPanel ||
+    event.propertyName !== "grid-template-rows"
+  ) {
+    return;
+  }
+
+  // The listener is only needed for this closing animation.
+  accordionPanel.removeEventListener("transitionend", handlePanelTransition);
+
+  const accordion = accordionPanel.closest(".accordion");
+
+  // A user may reopen the question before the closing animation finishes.
+  // Only hide the panel if it is still closed when the transition ends.
+  if (accordion && !accordion.classList.contains("is-open")) {
+    accordionPanel.hidden = true;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* CONTACT FORM                                                               */
+/* -------------------------------------------------------------------------- */
+const contactForm = document.querySelector(".contact__form");
+const contactField = contactForm.querySelector(".contact__field");
+const emailInput = contactForm.querySelector(".contact__email");
+
+contactForm.addEventListener("submit", (e) => submitContactForm(e));
+
+emailInput.addEventListener("input", (event) => {
+  if (!contactField.classList.contains("is-invalid")) return;
+  const emailText = emailInput.value.trim();
+  const validEmail = validateEmail(emailText);
+  toggleErrorState(validEmail);
+});
+
+function submitContactForm(e) {
+  e.preventDefault();
+  const emailText = emailInput.value.trim();
+  const validEmail = validateEmail(emailText);
+
+  toggleErrorState(validEmail);
+  if (!validEmail) emailInput.focus();
+}
+
+function validateEmail(email) {
+  const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  return regex.test(email);
+}
+
+function toggleErrorState(validEmail) {
+  if (!validEmail) {
+    contactField.classList.add("is-invalid");
+    emailInput.setAttribute("aria-invalid", "true");
+  } else {
+    contactField.classList.remove("is-invalid");
+    emailInput.setAttribute("aria-invalid", "false");
+  }
 }

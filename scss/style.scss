@@ -6,7 +6,6 @@
 // Layout
 @use "layout/layout";
 @use "layout/split-layout";
-@use "layout/site-main";
 
 // Components
 @use "components/button";
@@ -19,6 +18,8 @@
 @use "sections/hero";
 @use "sections/features";
 @use "sections/download-extension";
+@use "sections/faq";
+@use "sections/contact";
 
 // Utilities
 @use "utilities/utilities";
