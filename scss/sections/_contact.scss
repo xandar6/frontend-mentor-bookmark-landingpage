@@ -23,16 +23,20 @@
 .contact__title {
   color: var(--color-surface);
   max-width: 20ch;
+  text-align: center;
 }
 
 .contact__form {
   display: flex;
   align-items: flex-start;
+  inline-size: min(100%, functions.rem(450));
   gap: var(--space-3);
 }
 
 .contact__field {
-  background-color: var(--color-red-400);
+  flex: 1;
+  min-inline-size: 0;
+  background-color: var(--color-red-600);
   border-radius: var(--radius-sm);
 }
 
@@ -86,7 +90,7 @@
   display: block;
 }
 
-@media (width < breakpoints.$tablet) {
+@media (max-width: breakpoints.$tablet) {
   .contact {
     padding-inline: 2rem;
   }

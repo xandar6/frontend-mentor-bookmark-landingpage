@@ -1,6 +1,10 @@
 @use "../abstracts/breakpoints";
 @use "../abstracts/functions";
 
+.hero {
+  margin-block-start: clamp(var(--space-6), 6vw, 5rem);
+}
+
 .hero__content {
   display: grid;
   gap: var(--space-6);
@@ -32,7 +36,6 @@
     order: -1;
     display: grid;
     justify-items: center;
-    margin-block-end: var(--shape-overhang);
   }
 
   .hero__image {

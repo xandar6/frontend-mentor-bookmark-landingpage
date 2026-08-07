@@ -9,17 +9,19 @@
 
 // Components
 @use "components/button";
+@use "components/accordion";
+@use "components/extension-card";
 @use "components/illustration";
 @use "components/logo";
 @use "components/tabs";
-@use "components/site-header";
 
 // Sections
+@use "sections/site-header";
 @use "sections/hero";
-@use "sections/features";
 @use "sections/download-extension";
 @use "sections/faq";
 @use "sections/contact";
+@use "sections/site-footer";
 
 // Utilities
 @use "utilities/utilities";
