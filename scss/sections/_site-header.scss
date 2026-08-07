@@ -1,7 +1,6 @@
 @use "../abstracts/functions";
 @use "../abstracts/breakpoints";
 @use "../abstracts/mixins";
-@use "../base/variables";
 
 .site-header {
   position: relative;
@@ -22,18 +21,7 @@
 }
 
 .site-header__nav-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: functions.rem(44);
-  // color: inherit;
-  font-size: var(--fs-sm);
-  font-weight: var(--font-weight-medium);
-  line-height: 1;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-
-  // @include mixins.interactive-transition;
+  @include mixins.nav-link;
 }
 
 .site-header__social-list {

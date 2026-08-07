@@ -1,8 +1,8 @@
 {
-  "name": "frontend-challenge-starter",
+  "name": "bookmark-landing-page",
   "version": "1.0.0",
   "private": true,
-  "description": "A lightweight Sass starter for Frontend Mentor challenges.",
+  "description": "A responsive Bookmark landing page built for a Frontend Mentor challenge.",
   "scripts": {
     "sass": "sass scss/style.scss css/style.css --style=expanded --no-source-map",
     "sass:watch": "sass --watch scss/style.scss:css/style.css --style=expanded --no-source-map",

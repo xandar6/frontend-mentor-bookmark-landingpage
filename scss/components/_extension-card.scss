@@ -1,0 +1,38 @@
+.extension-card {
+  margin-block-start: var(--card-offset, 0);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.extension-card__header {
+  text-align: center;
+}
+
+.extension-card__header,
+.extension-card__footer {
+  padding: var(--space-6) var(--space-5);
+}
+
+.extension-card__logo {
+  margin-inline: auto;
+}
+
+.extension-card__title {
+  margin-block-start: var(--space-5);
+  font-weight: var(--font-weight-medium);
+}
+
+.extension-card__version {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+.extension-card__divider {
+  inline-size: 100%;
+}
+
+.extension-card__button {
+  inline-size: 100%;
+}

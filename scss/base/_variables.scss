@@ -1,25 +1,21 @@
-@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap");
-
 :root {
   /* Colors */
   --color-white: hsl(0, 0%, 100%);
-  --color-black: hsl(0, 0%, 0%);
   --color-blue-600: hsl(231, 69%, 60%);
   --color-red-400: hsl(0, 94%, 66%);
+  --color-red-600: hsl(0, 65%, 45%);
   --color-grey-50: hsl(0, 0%, 97%);
   --color-blue-950: hsl(229, 31%, 21%);
 
   /* Semantic colors */
   --color-surface: var(--color-white);
-  --color-surface-muted: var(--color-grey-50);
   --color-text: var(--color-blue-950);
-  --color-text-muted: hsl(229, 8%, 60%);
+  --color-text-muted: hsl(229, 8%, 46%);
   --color-accent: var(--color-blue-600);
-  --color-accent-hover: var(--color-red-400);
-  --color-error: var(--color-red-400);
+  --color-accent-hover: var(--color-red-600);
   --color-focus: var(--color-red-400);
   --color-nav-overlay: hsl(229 31% 21% / 0.95);
-  --color-menu-border: hsla(229, 21%, 59%, 0.63);
+  --color-menu-border: hsla(229, 21%, 59%, 0.3);
 
   /* Fonts */
   --font-family-base: "Rubik", sans-serif;
@@ -40,27 +36,19 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
-  --space-9: 5rem;
-  --space-10: 6rem;
-
   --section-spacing: var(--space-8);
-  --section-top-margin: calc(
-    var(--illustration-shape-overhang) + var(--section-spacing)
-  );
+  --section-gap: clamp(7rem, 10vw, 9rem);
 
   /* Layout */
   --container-max: 69.375rem;
   --container-padding: clamp(1.5rem, 6vw, 4rem);
-  --section-padding: clamp(1.5rem, 5vw, 4rem);
 
   /* Decorative */
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
-  --radius-lg: 1rem;
   --shadow-sm: 0 0.25rem 0.75rem hsl(0 0% 0% / 0.08);
 
   /* Project-specific */
-  // --shape-overhang: 1rem;
   --container-bleed: max(
     var(--container-padding),
     calc((100vw - var(--container-max)) / 2)

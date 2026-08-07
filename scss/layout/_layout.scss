@@ -2,19 +2,3 @@
   width: min(100% - (var(--container-padding) * 2), var(--container-max));
   margin-inline: auto;
 }
-
-.section {
-  padding-block: var(--section-padding);
-}
-
-.cluster {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--cluster-gap, var(--space-4));
-  align-items: center;
-}
-
-.center {
-  display: grid;
-  place-items: center;
-}
